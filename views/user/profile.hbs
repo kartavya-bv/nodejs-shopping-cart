@@ -1,0 +1,25 @@
+<h2 class="mb-4">My Orders</h2>
+
+    <!-- Orders Table -->
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Order #</th>
+                    <th>Total Quantity</th>
+                    <th>Total Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each orders}}
+                    <tr>
+                        <td>{{this._id}}</td>
+                        <td>{{this.cart.totalQty}}</td>
+                        <td>{{this.cart.totalPrice}}</td>
+                    </tr>
+                {{/each}}
+                <!-- Order Row -->
+
+            </tbody>
+        </table>
+    </div>

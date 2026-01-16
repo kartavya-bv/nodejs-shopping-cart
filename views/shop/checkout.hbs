@@ -1,0 +1,56 @@
+<h2 class="mb-4">Checkout</h2>
+<div class="row">
+<div id="payment-error" class="alert alert-danger {{#if noError }} d-none {{/if}}">
+    {{errMsg}}
+</div>
+    
+    <!-- Billing & Payment Form -->
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-body">
+
+                <h4 class="mb-3">Billing Details</h4>
+                <form id="checkout-form" action="/checkout" method="POST">
+                    <div id="card-element"></div>
+                    <div class="col-12">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="name" id="name" name="name" class="form-control" required>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="address" class="form-label">Address</label>
+                        <input type="text" id="address" name="address" class="form-control" required>
+                    </div>
+                    <div id="payment-errors" class="d-none text-danger"></div>
+                    <button class="btn btn-success mt-5" type="submit" id="pay-btn">Pay</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-body">
+
+                <h4 class="mb-3">Order Summary</h4>
+
+                {{!-- <div class="d-flex justify-content-between mb-2">
+                    <span>Shipping</span>
+                    <span>$10.00</span>
+                </div> --}}
+
+                <hr>
+
+                <div class="d-flex justify-content-between mb-3">
+                    <strong>Total</strong>
+                    <strong>${{ total }}</strong>
+                    <input type="hidden" name="total_amount" value="130.00">
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://js.stripe.com/v3/"></script>
+<script src="javascripts/checkout.js"></script>
